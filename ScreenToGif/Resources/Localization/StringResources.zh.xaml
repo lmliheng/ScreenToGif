@@ -931,6 +931,7 @@
     <s:String x:Key="S.Editor.UpdateAvailable">一个新的更新可用！</s:String>
     <s:String x:Key="S.Editor.UpdateAvailable.Info">单击此处以了解更多信息。</s:String>
     <s:String x:Key="S.Editor.FrameNumbersInfo">总帧数、已选帧数、已选帧索引</s:String>
+    <s:String x:Key="S.Editor.SelectionBar.Info">已选 {0} 帧</s:String>
     
     <!--Editor • Loading-->
     <s:String x:Key="S.Editor.Preparing">正在准备帧</s:String>
@@ -1207,6 +1208,7 @@
     <s:String x:Key="S.Hint.SelectInverse">已反选</s:String>
     <s:String x:Key="S.Hint.Deselect">已取消选择所有帧</s:String>
     <s:String x:Key="S.Hint.DeleteFrames">已删除 {0} 帧</s:String>
+    <s:String x:Key="S.Hint.SelectRange">已选择 {0} 帧，按 Delete 批量删除</s:String>
     <s:String x:Key="S.Hint.Reverse">已反转帧列表</s:String>
     <s:String x:Key="S.Hint.Yoyo">已应用反转循环效果</s:String>
     <s:String x:Key="S.Hint.MoveLeft">已将帧向左移动</s:String>

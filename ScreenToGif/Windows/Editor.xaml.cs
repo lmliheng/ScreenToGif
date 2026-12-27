@@ -72,6 +72,7 @@ namespace ScreenToGif.Windows
         public static readonly DependencyProperty FrameDpiProperty = DependencyProperty.Register(nameof(FrameDpi), typeof(double), typeof(Editor));
         public static readonly DependencyProperty IsCancelableProperty = DependencyProperty.Register(nameof(IsCancelable), typeof(bool), typeof(Editor), new FrameworkPropertyMetadata(false));
         public static readonly DependencyProperty HasImprecisePlaybackProperty = DependencyProperty.Register(nameof(HasImprecisePlayback), typeof(bool), typeof(Editor), new FrameworkPropertyMetadata(false));
+        public static readonly DependencyProperty SelectedFramesCountProperty = DependencyProperty.Register(nameof(SelectedFramesCount), typeof(int), typeof(Editor), new PropertyMetadata(0));
 
         /// <summary>
         /// True if there is a value inside the list of frames.
@@ -172,6 +173,15 @@ namespace ScreenToGif.Windows
             set => SetValue(HasImprecisePlaybackProperty, value);
         }
 
+        /// <summary>
+        /// The number of currently selected frames. Kept in sync because SelectedItems.Count is not observable.
+        /// </summary>
+        public int SelectedFramesCount
+        {
+            get => (int)GetValue(SelectedFramesCountProperty);
+            set => SetValue(SelectedFramesCountProperty, value);
+        }
+
         #endregion
 
         #region Variables
@@ -209,6 +219,47 @@ namespace ScreenToGif.Windows
         private readonly EditorViewModel _viewModel;
 
         private CancellationTokenSource _previewToken;
+
+        /// <summary>
+        /// True when the left mouse button was pressed over a frame and the user may start a drag selection.
+        /// </summary>
+        private bool _dragSelectionPending;
+
+        /// <summary>
+        /// True while the user is dragging to select a range of frames.
+        /// </summary>
+        private bool _isDragSelecting;
+
+        /// <summary>
+        /// The frame index where the current drag selection started.
+        /// </summary>
+        private int _dragAnchorIndex = -1;
+
+        /// <summary>
+        /// The first frame index of the current drag selection range.
+        /// </summary>
+        private int _dragRangeStart = -1;
+
+        /// <summary>
+        /// The last frame index of the current drag selection range.
+        /// </summary>
+        private int _dragRangeEnd = -1;
+
+        /// <summary>
+        /// The frame index currently under the pointer during a drag selection.
+        /// </summary>
+        private int _dragHoverIndex = -1;
+
+        /// <summary>
+        /// The last frame index shown in the preview during a drag selection.
+        /// </summary>
+        private int _dragPreviewedIndex = -1;
+
+        private Point _dragStartPoint;
+        private Point _dragLastPoint;
+        private DateTime _lastDragPreviewTime;
+        private DispatcherTimer _dragScrollTimer;
+        private ScrollViewer _frameListScrollViewer;
 
         private Action<object, RoutedEventArgs> _applyAction = null;
 
@@ -478,6 +529,19 @@ namespace ScreenToGif.Windows
 
         private void FrameListView_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
+            UpdateSelectionUi();
+
+            #region If drag selecting
+
+            //The drag selection updates the selection incrementally and takes care of the preview itself.
+            if (_isDragSelecting)
+            {
+                WasChangingSelection = false;
+                return;
+            }
+
+            #endregion
+
             #region If nothing selected
 
             if (FrameListView.SelectedIndex == -1)
@@ -546,13 +610,338 @@ namespace ScreenToGif.Windows
 
         private void Item_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (sender is not FrameViewModel item) // && !WasChangingSelection)
+            if (sender is not ListViewItem container || container.DataContext is not FrameViewModel item) // && !WasChangingSelection)
                 return;
 
-            LastSelected = item.Number;
+            LastSelected = _viewModel.Frames.IndexOf(item);
 
-            if (FrameListView.ItemContainerGenerator.ContainerFromItem(item) is ListViewItem container)
+            if (!container.IsFocused)
                 Keyboard.Focus(container);
+        }
+
+        private void FrameListView_PreviewMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            EndDragSelection(false);
+
+            if (IsLoading)
+                return;
+
+            //When Ctrl/Shift is held, let the native Extended selection handle toggle/range selection.
+            if ((Keyboard.Modifiers & (ModifierKeys.Control | ModifierKeys.Shift)) != 0)
+                return;
+
+            if (ItemsControl.ContainerFromElement(FrameListView, e.OriginalSource as DependencyObject) is not ListViewItem container)
+                return;
+
+            var index = FrameListView.ItemContainerGenerator.IndexFromContainer(container);
+
+            if (index < 0 || index >= _viewModel.Frames.Count)
+                return;
+
+            _dragStartPoint = e.GetPosition(FrameListView);
+            _dragLastPoint = _dragStartPoint;
+            _dragAnchorIndex = index;
+            _dragSelectionPending = true;
+
+            //Not handled, so the clicked frame is focused/selected normally if the user just clicks.
+        }
+
+        private void FrameListView_PreviewMouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (IsLoading || _isDragSelecting)
+                return;
+
+            if (ItemsControl.ContainerFromElement(FrameListView, e.OriginalSource as DependencyObject) is not ListViewItem container)
+                return;
+
+            //Right-clicking an unselected frame selects it, right-clicking inside a multi-selection keeps it.
+            if (container.IsSelected)
+                return;
+
+            if ((Keyboard.Modifiers & ModifierKeys.Control) == 0)
+                FrameListView.UnselectAll();
+
+            container.IsSelected = true;
+            Keyboard.Focus(container);
+        }
+
+        private void FrameListView_MouseMove(object sender, MouseEventArgs e)
+        {
+            if (_isDragSelecting)
+            {
+                _dragLastPoint = e.GetPosition(FrameListView);
+                UpdateDragSelection(_dragLastPoint);
+                UpdateDragPreview(false);
+                return;
+            }
+
+            if (!_dragSelectionPending || e.LeftButton != MouseButtonState.Pressed)
+                return;
+
+            var position = e.GetPosition(FrameListView);
+
+            if (Math.Abs(position.X - _dragStartPoint.X) < SystemParameters.MinimumHorizontalDragDistance &&
+                Math.Abs(position.Y - _dragStartPoint.Y) < SystemParameters.MinimumVerticalDragDistance)
+                return;
+
+            //Start drag selection and take mouse capture so selection keeps updating outside the list.
+            _dragSelectionPending = false;
+            _isDragSelecting = true;
+            _dragRangeStart = -1;
+            _dragRangeEnd = -1;
+            _dragHoverIndex = -1;
+            _dragPreviewedIndex = -1;
+            _lastDragPreviewTime = DateTime.MinValue;
+
+            FrameListView.CaptureMouse();
+            StartDragAutoScroll();
+
+            _dragLastPoint = position;
+            UpdateDragSelection(position);
+            UpdateDragPreview(false);
+        }
+
+        private void FrameListView_PreviewMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (_dragSelectionPending || _isDragSelecting)
+                EndDragSelection(true);
+        }
+
+        private void FrameListView_LostMouseCapture(object sender, MouseEventArgs e)
+        {
+            //Only react when the frame list itself lost the capture (not when the capture moved from an item to the list).
+            if (_isDragSelecting && ReferenceEquals(e.OriginalSource, FrameListView))
+                EndDragSelection(true);
+        }
+
+        private void UpdateDragSelection(Point position)
+        {
+            if (!_isDragSelecting || _dragAnchorIndex < 0)
+                return;
+
+            var index = GetFrameIndexAtPoint(position);
+
+            if (index < 0 || index == _dragHoverIndex)
+                return;
+
+            _dragHoverIndex = index;
+
+            var anchor = Math.Min(_dragAnchorIndex, _viewModel.Frames.Count - 1);
+            var start = Math.Min(anchor, index);
+            var end = Math.Max(anchor, index);
+
+            if (_dragRangeStart < 0 || _dragRangeEnd < 0)
+            {
+                FrameListView.SelectedItems.Clear();
+
+                for (var i = start; i <= end; i++)
+                    FrameListView.SelectedItems.Add(_viewModel.Frames[i]);
+            }
+            else
+            {
+                //Only touch the tail that changed since the previous range.
+                for (var i = _dragRangeStart - 1; i >= start; i--)
+                    FrameListView.SelectedItems.Add(_viewModel.Frames[i]);
+
+                for (var i = _dragRangeStart; i < start; i++)
+                    FrameListView.SelectedItems.Remove(_viewModel.Frames[i]);
+
+                for (var i = _dragRangeEnd + 1; i <= end; i++)
+                    FrameListView.SelectedItems.Add(_viewModel.Frames[i]);
+
+                for (var i = end + 1; i <= _dragRangeEnd; i++)
+                    FrameListView.SelectedItems.Remove(_viewModel.Frames[i]);
+            }
+
+            _dragRangeStart = start;
+            _dragRangeEnd = end;
+
+            UpdateSelectionUi();
+        }
+
+        private void UpdateDragPreview(bool force)
+        {
+            if (_dragHoverIndex < 0 || Project == null || _dragHoverIndex >= _viewModel.Frames.Count || _dragHoverIndex >= Project.Frames.Count)
+                return;
+
+            var now = DateTime.UtcNow;
+
+            if (!force)
+            {
+                if (_dragHoverIndex == _dragPreviewedIndex || (now - _lastDragPreviewTime).TotalMilliseconds < 120)
+                    return;
+            }
+
+            _dragPreviewedIndex = _dragHoverIndex;
+            _lastDragPreviewTime = now;
+
+            ZoomBoxControl.ImageSource = Project.Frames[_dragHoverIndex].Path;
+            LastSelected = _dragHoverIndex;
+            UpdateOtherStatistics();
+        }
+
+        private void EndDragSelection(bool commit)
+        {
+            _dragSelectionPending = false;
+
+            if (!_isDragSelecting)
+                return;
+
+            if (commit)
+            {
+                UpdateDragSelection(_dragLastPoint);
+                UpdateDragPreview(true);
+            }
+
+            StopDragAutoScroll();
+
+            var focusIndex = commit ? _dragHoverIndex : -1;
+
+            _isDragSelecting = false;
+            _dragAnchorIndex = -1;
+            _dragRangeStart = -1;
+            _dragRangeEnd = -1;
+            _dragHoverIndex = -1;
+            _dragPreviewedIndex = -1;
+            WasChangingSelection = false;
+
+            if (FrameListView.IsMouseCaptured)
+                FrameListView.ReleaseMouseCapture();
+
+            UpdateSelectionUi();
+
+            if (commit)
+            {
+                //Focus a selected frame so keyboard shortcuts (such as Delete) keep working.
+                if (focusIndex < 0 || focusIndex >= _viewModel.Frames.Count)
+                    focusIndex = FrameListView.SelectedIndex;
+
+                if (focusIndex >= 0 && focusIndex < _viewModel.Frames.Count &&
+                    FrameListView.ItemContainerGenerator.ContainerFromIndex(focusIndex) is ListViewItem container)
+                    Keyboard.Focus(container);
+
+                var count = FrameListView.SelectedItems.Count;
+
+                if (count > 1)
+                    ShowHint("S.Hint.SelectRange", false, count);
+            }
+        }
+
+        private int GetFrameIndexAtPoint(Point position)
+        {
+            if (FrameListView.ActualWidth <= 0 || FrameListView.ActualHeight <= 0 || _viewModel.Frames.Count == 0)
+                return -1;
+
+            //Clamp the point inside the list bounds so dragging outside still selects edge frames (and scrolls).
+            var x = Math.Max(0, Math.Min(FrameListView.ActualWidth, position.X));
+            var y = Math.Max(1, Math.Min(FrameListView.ActualHeight - 1, position.Y));
+
+            if (FrameListView.InputHitTest(new Point(x, y)) is DependencyObject hit &&
+                ItemsControl.ContainerFromElement(FrameListView, hit) is ListViewItem container)
+            {
+                var index = FrameListView.ItemContainerGenerator.IndexFromContainer(container);
+
+                if (index >= 0 && index < _viewModel.Frames.Count)
+                    return index;
+            }
+
+            //Fallback: pick the realized container closest to the point horizontally (gaps, scrollbar area, etc).
+            ListViewItem nearest = null;
+            var nearestDistance = double.MaxValue;
+
+            for (var i = 0; i < _viewModel.Frames.Count; i++)
+            {
+                if (FrameListView.ItemContainerGenerator.ContainerFromIndex(i) is not ListViewItem realized || !realized.IsVisible)
+                    continue;
+
+                var origin = realized.TranslatePoint(new Point(0, 0), FrameListView);
+                var left = origin.X;
+                var right = origin.X + realized.ActualWidth;
+                var distance = x < left ? left - x : x > right ? x - right : 0;
+
+                if (distance < nearestDistance)
+                {
+                    nearestDistance = distance;
+                    nearest = realized;
+                }
+            }
+
+            if (nearest == null)
+                return -1;
+
+            var nearestIndex = FrameListView.ItemContainerGenerator.IndexFromContainer(nearest);
+            return nearestIndex >= 0 && nearestIndex < _viewModel.Frames.Count ? nearestIndex : -1;
+        }
+
+        private ScrollViewer GetFrameListScrollViewer()
+        {
+            return _frameListScrollViewer ??= VisualHelper.GetVisualChild<ScrollViewer>(FrameListView);
+        }
+
+        private void StartDragAutoScroll()
+        {
+            if (_dragScrollTimer == null)
+            {
+                _dragScrollTimer = new DispatcherTimer(DispatcherPriority.Input) { Interval = TimeSpan.FromMilliseconds(30) };
+                _dragScrollTimer.Tick += DragScrollTimer_Tick;
+            }
+
+            _dragScrollTimer.Start();
+        }
+
+        private void StopDragAutoScroll()
+        {
+            _dragScrollTimer?.Stop();
+        }
+
+        private void DragScrollTimer_Tick(object sender, EventArgs e)
+        {
+            if (!_isDragSelecting)
+            {
+                StopDragAutoScroll();
+                return;
+            }
+
+            var position = _dragLastPoint;
+            var scrollViewer = GetFrameListScrollViewer();
+
+            if (scrollViewer != null && FrameListView.ActualWidth > 0)
+            {
+                const double edge = 40d;
+                const double maxStep = 20d;
+
+                if (position.X < edge)
+                {
+                    var step = Math.Max(2, maxStep * (1 - Math.Max(0, position.X) / edge));
+                    scrollViewer.ScrollToHorizontalOffset(Math.Max(0, scrollViewer.HorizontalOffset - step));
+                }
+                else if (position.X > FrameListView.ActualWidth - edge)
+                {
+                    var step = Math.Max(2, maxStep * (1 - Math.Max(0, FrameListView.ActualWidth - position.X) / edge));
+                    scrollViewer.ScrollToHorizontalOffset(Math.Min(scrollViewer.ScrollableWidth, scrollViewer.HorizontalOffset + step));
+                }
+            }
+
+            UpdateDragSelection(position);
+            UpdateDragPreview(false);
+        }
+
+        private void UpdateSelectionUi()
+        {
+            if (FrameListView == null)
+                return;
+
+            var count = FrameListView.SelectedItems?.Count ?? 0;
+
+            SelectedFramesCount = count;
+
+            if (SelectionBar == null || SelectionCountTextBlock == null)
+                return;
+
+            SelectionBar.Visibility = count > 1 && !IsLoading ? Visibility.Visible : Visibility.Collapsed;
+
+            if (count > 1)
+                SelectionCountTextBlock.Text = LocalizationHelper.GetWithFormat("S.Editor.SelectionBar.Info", count);
         }
 
         #endregion

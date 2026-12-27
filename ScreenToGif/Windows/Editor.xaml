@@ -4309,13 +4309,22 @@
         <ListView Grid.Row="2" x:Name="FrameListView" BorderThickness="0,1,0,0" IsTabStop="False" Focusable="False" Style="{StaticResource Style.ListView.Frames}"
                   ItemsSource="{Binding Path=DataContext.Frames, ElementName=EditorWindow}" IsEnabled="{Binding Path=IsLoading, ElementName=EditorWindow, Converter={StaticResource InvertedBoolConverter}}"
                   Visibility="{Binding RelativeSource={RelativeSource Self}, Path=HasItems, Converter={StaticResource Bool2Visibility}}"
+                  SelectionMode="Extended"
                   SelectionChanged="FrameListView_SelectionChanged" PreviewKeyDown="FrameListView_PreviewKeyDown"
+                  PreviewMouseLeftButtonDown="FrameListView_PreviewMouseLeftButtonDown"
+                  PreviewMouseRightButtonDown="FrameListView_PreviewMouseRightButtonDown"
+                  PreviewMouseLeftButtonUp="FrameListView_PreviewMouseLeftButtonUp"
+                  PreviewMouseMove="FrameListView_MouseMove"
+                  LostMouseCapture="FrameListView_LostMouseCapture"
                   SelectedIndex="{Binding CurrentIndex, Mode=OneWayToSource}">
 
             <ListView.Resources>
                 <ContextMenu x:Key="FrameListContextMenu">
                     <n:ExtendedMenuItem Header="{DynamicResource S.Editor.List.OpenImage}" Icon="{StaticResource Vector.Image}" ContentHeight="16" ContentWidth="16" Command="{StaticResource Command.OpenImage}"/>
                     <n:ExtendedMenuItem Header="{DynamicResource S.Editor.List.ExploreFolder}" Icon="{StaticResource Vector.Open}" ContentHeight="16" ContentWidth="16" Command="{StaticResource Command.ExploreFolder}"/>
+                    <Separator/>
+                    <n:ExtendedMenuItem Header="{DynamicResource S.Context.RemoveFrames}" Icon="{StaticResource Vector.RemoveImage}" ContentHeight="16" ContentWidth="16" Command="{StaticResource Command.Delete}"/>
+                    <n:ExtendedMenuItem Header="{DynamicResource S.Editor.Home.Deselect}" Icon="{StaticResource Vector.Unselect}" ContentHeight="16" ContentWidth="16" Command="{StaticResource Command.Unselect}"/>
                 </ContextMenu>
             </ListView.Resources>
 
@@ -4375,6 +4384,24 @@
             </ListView.ItemContainerStyle>
         </ListView>
 
+        <!--Selection action bar, shown when more than one frame is selected (drag over frames or Ctrl/Shift+click)-->
+        <Border Grid.Row="2" x:Name="SelectionBar" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,22,0" Padding="8,2"
+                Background="{DynamicResource Panel.Background.Level3}" BorderBrush="{DynamicResource Element.Border}" BorderThickness="1" CornerRadius="4"
+                Visibility="Collapsed">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <TextBlock x:Name="SelectionCountTextBlock" VerticalAlignment="Center" Margin="2,0,8,0" FontSize="12"
+                           Foreground="{DynamicResource Element.Foreground.Medium}"/>
+                <n:ExtendedButton x:Name="DeleteSelectedButton" Text="{DynamicResource S.Context.RemoveFrames}" Icon="{StaticResource Vector.RemoveImage}"
+                                  Style="{StaticResource Style.Button.Horizontal}" Command="{StaticResource Command.Delete}"
+                                  ContentWidth="14" ContentHeight="14" Padding="5,2" MinHeight="22" FontSize="12"
+                                  ToolTip="{DynamicResource S.Command.Delete}" ToolTipService.Placement="Bottom"/>
+                <n:ExtendedButton x:Name="UnselectButton" Text="{DynamicResource S.Editor.Home.Deselect}" Icon="{StaticResource Vector.Unselect}"
+                                  Style="{StaticResource Style.Button.Horizontal}" Command="{StaticResource Command.Unselect}"
+                                  ContentWidth="14" ContentHeight="14" Padding="5,2" MinHeight="22" FontSize="12" Margin="2,0,0,0"
+                                  ToolTip="{DynamicResource S.Command.Unselect}" ToolTipService.Placement="Bottom"/>
+            </StackPanel>
+        </Border>
+
         <!--Status bar-->
         <Border Grid.Row="3" x:Name="LowerGrid" Height="20">
             <Grid x:Name="LowerStatusBar" Height="20" Background="{DynamicResource Panel.Background.Level3}">
@@ -4433,7 +4460,7 @@
 
                     <Label Grid.Column="0" Content="{Binding ElementName=FrameListView, Path=Items.Count}" Padding="0" VerticalContentAlignment="Center" 
                            FontSize="14" Foreground="#FF00A000" Margin="3,0,3,0"/>
-                    <Label Grid.Column="1" Content="{Binding ElementName=FrameListView, Path=SelectedItems.Count}" Padding="0" VerticalContentAlignment="Center" 
+                    <Label Grid.Column="1" Content="{Binding ElementName=EditorWindow, Path=SelectedFramesCount}" Padding="0" VerticalContentAlignment="Center"
                            FontSize="14" Foreground="#FFC80000" Margin="3,0,3,0"/>
                     <Label Grid.Column="2" Content="{Binding ElementName=FrameListView, Path=SelectedIndex}" Padding="0" VerticalContentAlignment="Center" 
                            FontSize="14" Foreground="#FF0064C8" Margin="3,0,3,0"/>

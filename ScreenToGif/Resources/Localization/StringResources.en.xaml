@@ -961,6 +961,7 @@
     <s:String x:Key="S.Editor.UpdateAvailable">A new update is available!</s:String>
     <s:String x:Key="S.Editor.UpdateAvailable.Info">Click here to read more about it.</s:String>
     <s:String x:Key="S.Editor.FrameNumbersInfo">Total count, selection count, selection index</s:String>
+    <s:String x:Key="S.Editor.SelectionBar.Info">{0} frames selected</s:String>
     
     <!--Editor • Loading-->
     <s:String x:Key="S.Editor.Preparing">Preparing frames</s:String>
@@ -1238,6 +1239,7 @@
     <s:String x:Key="S.Hint.SelectInverse">Selection inversed</s:String>
     <s:String x:Key="S.Hint.Deselect">All frames were deselected</s:String>
     <s:String x:Key="S.Hint.DeleteFrames">{0} frame(s) deleted</s:String>
+    <s:String x:Key="S.Hint.SelectRange">{0} frame(s) selected, press Delete to remove</s:String>
     <s:String x:Key="S.Hint.Reverse">Frame list reversed</s:String>
     <s:String x:Key="S.Hint.Yoyo">Yo-yo effect applied</s:String>
     <s:String x:Key="S.Hint.MoveLeft">Frame(s) moved to the left</s:String>
