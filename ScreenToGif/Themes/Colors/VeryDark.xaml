@@ -145,4 +145,23 @@
     <SolidColorBrush x:Key="Brush.ProgressBar.Info" Color="#FF003259"/>
     <SolidColorBrush x:Key="Brush.ProgressBar.Warning" Color="#FF717500"/>
     <SolidColorBrush x:Key="Brush.ProgressBar.Danger" Color="#FF7A0300"/>
+
+    <!--ClipHelper-inspired timeline-->
+    <SolidColorBrush x:Key="Clip.Backdrop" Color="#FF0C0D16"/>
+    <SolidColorBrush x:Key="Clip.Card" Color="#FF161724"/>
+    <SolidColorBrush x:Key="Clip.Card.Border" Color="#FF272945"/>
+    <SolidColorBrush x:Key="Clip.Card.Hover.Border" Color="#FF625CD1"/>
+    <SolidColorBrush x:Key="Clip.Card.Selected.Background" Color="#FF252250"/>
+    <SolidColorBrush x:Key="Clip.Card.Selected.Border" Color="#FF8B86FF"/>
+    <SolidColorBrush x:Key="Clip.Card.SelectedInactive.Border" Color="#FF5F5BB0"/>
+    <SolidColorBrush x:Key="Clip.Thumb.Background" Color="#FF10111A"/>
+    <SolidColorBrush x:Key="Clip.Chip.Background" Color="#FF1F2138"/>
+    <SolidColorBrush x:Key="Clip.Chip.Foreground" Color="#FFAEB2D8"/>
+    <SolidColorBrush x:Key="Clip.Accent" Color="#FF7C74FF"/>
+    <SolidColorBrush x:Key="Clip.Accent.Hover" Color="#FF908AFF"/>
+    <SolidColorBrush x:Key="Clip.Accent.Pressed" Color="#FF645CE8"/>
+    <SolidColorBrush x:Key="Clip.Accent.Foreground" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Clip.Accent.Soft" Color="#FF252252"/>
+    <SolidColorBrush x:Key="Clip.Accent.Soft.Foreground" Color="#FFC9C4FF"/>
+    <DropShadowEffect x:Key="Clip.Shadow" ShadowDepth="3" Color="#FF000000" Opacity=".6" BlurRadius="14" RenderingBias="Quality"/>
 </ResourceDictionary>

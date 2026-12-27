@@ -36,6 +36,76 @@
         <c:IntToBool x:Key="IntToBool"/>
         <c:BoolAndOrOrToVisibility x:Key="BoolAndOrOrToVisibility"/>
 
+        <!--ClipHelper-inspired selection bar buttons-->
+        <Style x:Key="Style.Button.ClipPrimary" TargetType="{x:Type n:ExtendedButton}">
+            <Setter Property="Foreground" Value="{DynamicResource Clip.Accent.Foreground}"/>
+            <Setter Property="Background" Value="{DynamicResource Clip.Accent}"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type n:ExtendedButton}">
+                        <Border x:Name="MainBorder" Background="{TemplateBinding Background}" CornerRadius="9" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Border Background="{TemplateBinding Icon}" Width="{TemplateBinding ContentWidth}" Height="{TemplateBinding ContentHeight}"
+                                        Margin="0,0,6,0" VerticalAlignment="Center" Opacity="{DynamicResource Element.Opacity}"/>
+                                <TextBlock Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}"
+                                           FontWeight="SemiBold" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Clip.Accent.Hover}"/>
+                </Trigger>
+                <Trigger Property="IsPressed" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Clip.Accent.Pressed}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="Style.Button.ClipGhost" TargetType="{x:Type n:ExtendedButton}">
+            <Setter Property="Foreground" Value="{DynamicResource Clip.Chip.Foreground}"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+            <Setter Property="SnapsToDevicePixels" Value="True"/>
+            <Setter Property="Cursor" Value="Hand"/>
+
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type n:ExtendedButton}">
+                        <Border x:Name="MainBorder" Background="{TemplateBinding Background}" BorderBrush="{DynamicResource Clip.Card.Border}"
+                                BorderThickness="1" CornerRadius="9" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                <Border Background="{TemplateBinding Icon}" Width="{TemplateBinding ContentWidth}" Height="{TemplateBinding ContentHeight}"
+                                        Margin="0,0,6,0" VerticalAlignment="Center" Opacity="{DynamicResource Element.Opacity}"/>
+                                <TextBlock Text="{TemplateBinding Text}" Foreground="{TemplateBinding Foreground}" FontSize="{TemplateBinding FontSize}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Clip.Accent.Soft}"/>
+                    <Setter Property="Foreground" Value="{DynamicResource Clip.Accent.Soft.Foreground}"/>
+                </Trigger>
+                <Trigger Property="IsEnabled" Value="False">
+                    <Setter Property="Opacity" Value="0.5"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+
         <Storyboard x:Key="ShowPanelStoryboard">
             <BooleanAnimationUsingKeyFrames Storyboard.TargetName="ActionGrid" Storyboard.TargetProperty="IsHitTestVisible" Duration="0:0:0">
                 <DiscreteBooleanKeyFrame Value="True" KeyTime="0:0:0"/>
@@ -4332,35 +4402,33 @@
                 <Style TargetType="ListBoxItem">
                     <EventSetter Event="PreviewMouseLeftButtonDown" Handler="Item_PreviewMouseLeftButtonDown"/>
                     <Setter Property="ContextMenu" Value="{StaticResource FrameListContextMenu}"/>
+                    <Setter Property="SnapsToDevicePixels" Value="True"/>
+                    <Setter Property="Margin" Value="3,5"/>
+                    <Setter Property="Padding" Value="0"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                    <Setter Property="Background" Value="{DynamicResource Clip.Card}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource Clip.Card.Border}"/>
                     <Setter Property="BorderThickness" Value="1"/>
 
                     <Setter Property="Template">
                         <Setter.Value>
                             <ControlTemplate TargetType="ListViewItem">
                                 <Border x:Name="Border" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4" SnapsToDevicePixels="True">
-                                    <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Margin="1"/>
+                                        BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" SnapsToDevicePixels="True">
+                                    <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" Margin="0"/>
                                 </Border>
 
                                 <ControlTemplate.Triggers>
-                                    <MultiTrigger>
-                                        <MultiTrigger.Conditions>
-                                            <Condition Property="IsMouseOver" Value="True"/>
-                                        </MultiTrigger.Conditions>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource Clip.Card.Hover.Border}"/>
+                                    </Trigger>
 
-                                        <Setter Property="Background" TargetName="Border" Value="{DynamicResource Item.MouseOver.Background}"/>
-                                        <Setter Property="BorderBrush" TargetName="Border" Value="{DynamicResource Item.MouseOver.Border}"/>
-                                    </MultiTrigger>
-
-                                    <MultiTrigger>
-                                        <MultiTrigger.Conditions>
-                                            <Condition Property="Selector.IsSelectionActive" Value="False"/>
-                                            <Condition Property="IsSelected" Value="True"/>
-                                        </MultiTrigger.Conditions>
-
-                                        <Setter Property="Background" TargetName="Border" Value="{DynamicResource Item.SelectedInactive.Background}"/>
-                                        <Setter Property="BorderBrush" TargetName="Border" Value="{DynamicResource Item.SelectedInactive.Border}"/>
-                                    </MultiTrigger>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Border" Property="Background" Value="{DynamicResource Clip.Card.Selected.Background}"/>
+                                        <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource Clip.Card.SelectedInactive.Border}"/>
+                                        <Setter TargetName="Border" Property="BorderThickness" Value="1.5"/>
+                                    </Trigger>
 
                                     <MultiTrigger>
                                         <MultiTrigger.Conditions>
@@ -4368,8 +4436,7 @@
                                             <Condition Property="IsSelected" Value="True"/>
                                         </MultiTrigger.Conditions>
 
-                                        <Setter Property="Background" TargetName="Border" Value="{DynamicResource Item.SelectedActive.Background}"/>
-                                        <Setter Property="BorderBrush" TargetName="Border" Value="{DynamicResource Item.SelectedActive.Border}"/>
+                                        <Setter TargetName="Border" Property="BorderBrush" Value="{DynamicResource Clip.Card.Selected.Border}"/>
                                     </MultiTrigger>
 
                                     <Trigger Property="IsEnabled" Value="False">
@@ -4385,19 +4452,21 @@
         </ListView>
 
         <!--Selection action bar, shown when more than one frame is selected (drag over frames or Ctrl/Shift+click)-->
-        <Border Grid.Row="2" x:Name="SelectionBar" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,6,22,0" Padding="8,2"
-                Background="{DynamicResource Panel.Background.Level3}" BorderBrush="{DynamicResource Element.Border}" BorderThickness="1" CornerRadius="4"
-                Visibility="Collapsed">
+        <Border Grid.Row="2" x:Name="SelectionBar" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,8,26,0"
+                Background="{DynamicResource Clip.Card}" BorderBrush="{DynamicResource Clip.Card.Border}" BorderThickness="1" CornerRadius="14"
+                Padding="8,6" Effect="{DynamicResource Clip.Shadow}" Visibility="Collapsed">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-                <TextBlock x:Name="SelectionCountTextBlock" VerticalAlignment="Center" Margin="2,0,8,0" FontSize="12"
-                           Foreground="{DynamicResource Element.Foreground.Medium}"/>
+                <Border Background="{DynamicResource Clip.Accent.Soft}" CornerRadius="8" Padding="10,4" Margin="0,0,8,0" VerticalAlignment="Center">
+                    <TextBlock x:Name="SelectionCountTextBlock" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold"
+                               Foreground="{DynamicResource Clip.Accent.Soft.Foreground}"/>
+                </Border>
                 <n:ExtendedButton x:Name="DeleteSelectedButton" Text="{DynamicResource S.Context.RemoveFrames}" Icon="{StaticResource Vector.RemoveImage}"
-                                  Style="{StaticResource Style.Button.Horizontal}" Command="{StaticResource Command.Delete}"
-                                  ContentWidth="14" ContentHeight="14" Padding="5,2" MinHeight="22" FontSize="12"
+                                  Style="{StaticResource Style.Button.ClipPrimary}" Command="{StaticResource Command.Delete}"
+                                  ContentWidth="13" ContentHeight="13" Padding="10,5" FontSize="12"
                                   ToolTip="{DynamicResource S.Command.Delete}" ToolTipService.Placement="Bottom"/>
                 <n:ExtendedButton x:Name="UnselectButton" Text="{DynamicResource S.Editor.Home.Deselect}" Icon="{StaticResource Vector.Unselect}"
-                                  Style="{StaticResource Style.Button.Horizontal}" Command="{StaticResource Command.Unselect}"
-                                  ContentWidth="14" ContentHeight="14" Padding="5,2" MinHeight="22" FontSize="12" Margin="2,0,0,0"
+                                  Style="{StaticResource Style.Button.ClipGhost}" Command="{StaticResource Command.Unselect}"
+                                  ContentWidth="13" ContentHeight="13" Padding="9,5" FontSize="12" Margin="6,0,0,0"
                                   ToolTip="{DynamicResource S.Command.Unselect}" ToolTipService.Placement="Bottom"/>
             </StackPanel>
         </Border>
@@ -4461,7 +4530,7 @@
                     <Label Grid.Column="0" Content="{Binding ElementName=FrameListView, Path=Items.Count}" Padding="0" VerticalContentAlignment="Center" 
                            FontSize="14" Foreground="#FF00A000" Margin="3,0,3,0"/>
                     <Label Grid.Column="1" Content="{Binding ElementName=EditorWindow, Path=SelectedFramesCount}" Padding="0" VerticalContentAlignment="Center"
-                           FontSize="14" Foreground="#FFC80000" Margin="3,0,3,0"/>
+                           FontSize="14" Foreground="{DynamicResource Clip.Accent}" Margin="3,0,3,0"/>
                     <Label Grid.Column="2" Content="{Binding ElementName=FrameListView, Path=SelectedIndex}" Padding="0" VerticalContentAlignment="Center" 
                            FontSize="14" Foreground="#FF0064C8" Margin="3,0,3,0"/>
                 </Grid>
