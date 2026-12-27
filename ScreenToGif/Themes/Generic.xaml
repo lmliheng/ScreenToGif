@@ -52,7 +52,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:LightWindow}">
-                    <Border x:Name="MainBorder" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="4">
+                    <Border x:Name="MainBorder" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="8">
                         <AdornerDecorator>
                             <Grid x:Name="MainGrid" Background="{x:Null}">
                                 <Grid.RowDefinitions>
@@ -89,7 +89,7 @@
                                         </TextBlock.Visibility>
                                     </TextBlock>
 
-                                    <n:DisplayTimer Grid.Column="2" x:Name="DisplayTimer" Margin="5" CornerRadius="3" Padding="5,0" CapturedCount="{TemplateBinding FrameCount}" IsImpreciseCapture="{TemplateBinding HasImpreciseCapture}"/>
+                                    <n:DisplayTimer Grid.Column="2" x:Name="DisplayTimer" Margin="5" CornerRadius="6" Padding="5,0" CapturedCount="{TemplateBinding FrameCount}" IsImpreciseCapture="{TemplateBinding HasImpreciseCapture}"/>
 
                                     <n:ExtendedButton Grid.Column="3" x:Name="MinimizeButton" Style="{DynamicResource Style.Button.NoText}" Icon="{DynamicResource Vector.Minimize}" 
                                                       Width="30" Padding="6" ContentWidth="14" ContentHeight="14" TabIndex="9"/>
@@ -170,7 +170,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:ExtendedTextBox}">
                     <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" 
-                            VerticalAlignment="{TemplateBinding VerticalAlignment}" HorizontalAlignment="{TemplateBinding HorizontalAlignment}" SnapsToDevicePixels="True" CornerRadius="4"
+                            VerticalAlignment="{TemplateBinding VerticalAlignment}" HorizontalAlignment="{TemplateBinding HorizontalAlignment}" SnapsToDevicePixels="True" CornerRadius="8"
                             Height="{TemplateBinding Height}" Width="{TemplateBinding Width}" MinWidth="{TemplateBinding MinWidth}" MinHeight="{TemplateBinding MinHeight}">
                         <Grid x:Name="InnerGrid">
                             <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -255,7 +255,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:IntegerBox}">
-                    <Border x:Name="border" Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" CornerRadius="4"
+                    <Border x:Name="border" Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" CornerRadius="8"
                             BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
                             Background="{TemplateBinding Background}" VerticalAlignment="{TemplateBinding VerticalAlignment}"
                             HorizontalAlignment="{TemplateBinding HorizontalAlignment}" SnapsToDevicePixels="True">
@@ -351,7 +351,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:IntegerUpDown}">
                     <Border Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" MinWidth="{TemplateBinding MinWidth}" Background="{TemplateBinding Background}"
-                            BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="2">
+                            BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="6">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition/>
@@ -439,7 +439,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:NullableIntegerUpDown}">
-                    <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="2" Background="{TemplateBinding Background}"
+                    <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="6" Background="{TemplateBinding Background}"
                             Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" MinWidth="{TemplateBinding MinWidth}">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -528,7 +528,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:DoubleUpDown}">
-                    <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="2" Background="{TemplateBinding Background}"
+                    <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="6" Background="{TemplateBinding Background}"
                             Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" MinWidth="{TemplateBinding MinWidth}">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -617,7 +617,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:DecimalUpDown}">
-                    <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="2" Background="{TemplateBinding Background}"
+                    <Border BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="6" Background="{TemplateBinding Background}"
                             Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" MinWidth="{TemplateBinding MinWidth}">
                         <Grid>
                             <Grid.RowDefinitions>
@@ -707,7 +707,7 @@
                     <Border Width="{TemplateBinding Width}" Height="{TemplateBinding Height}" MinWidth="{TemplateBinding MinWidth}"
                             BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"
                             Background="{TemplateBinding Background}" VerticalAlignment="{TemplateBinding VerticalAlignment}"
-                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}" SnapsToDevicePixels="True" CornerRadius="2">
+                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}" SnapsToDevicePixels="True" CornerRadius="6">
                         <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden"
                                       VerticalScrollBarVisibility="Hidden" VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"/>
                     </Border>
@@ -752,7 +752,7 @@
                 <ControlTemplate TargetType="{x:Type n:KeyBox}">
                     <Border BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Width="{TemplateBinding Width}"
                             Height="{TemplateBinding Height}" MinWidth="{TemplateBinding MinWidth}" MinHeight="{TemplateBinding MinHeight}" 
-                            Background="{TemplateBinding Background}" VerticalAlignment="{TemplateBinding VerticalAlignment}" CornerRadius="2"
+                            Background="{TemplateBinding Background}" VerticalAlignment="{TemplateBinding VerticalAlignment}" CornerRadius="6"
                             HorizontalAlignment="{TemplateBinding HorizontalAlignment}" SnapsToDevicePixels="True" Focusable="True">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -831,7 +831,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:HeaderedTooltip}">
-                    <Border BorderBrush="{DynamicResource Element.Border}" Background="{DynamicResource Element.Background}" BorderThickness="1" Effect="{DynamicResource Shadow.Border.Large}" Margin="5" CornerRadius="4">
+                    <Border BorderBrush="{DynamicResource Element.Border}" Background="{DynamicResource Element.Background}" BorderThickness="1" Effect="{DynamicResource Shadow.Border.Large}" Margin="5" CornerRadius="8">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -879,7 +879,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:ExtendedMenuItem}">
                     <Border x:Name="Bd" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" 
-                            Background="{TemplateBinding Background}" SnapsToDevicePixels="True" Uid="Border_38" CornerRadius="4">
+                            Background="{TemplateBinding Background}" SnapsToDevicePixels="True" Uid="Border_38" CornerRadius="8">
                         <Grid x:Name="Grid" Uid="Grid_49">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition SharedSizeGroup="MenuItemIconColumnGroup" MinWidth="24" Width="Auto"/>
@@ -934,7 +934,7 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type n:ExtendedMenuItem}">
                             <Border x:Name="Bd" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" 
-                                    Background="{TemplateBinding Background}" SnapsToDevicePixels="True" Uid="Border_39" CornerRadius="4">
+                                    Background="{TemplateBinding Background}" SnapsToDevicePixels="True" Uid="Border_39" CornerRadius="8">
                                 <Grid x:Name="Grid" Uid="Grid_49" IsSharedSizeScope="False">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition Width="Auto"/>
@@ -956,7 +956,7 @@
 
                                     <!-- Popup with the SubMenus -->
                                     <Popup Grid.Column="0" Grid.ColumnSpan="2" Name="SubMenuPopup" Placement="Bottom" IsOpen="{TemplateBinding IsSubmenuOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade" HorizontalOffset="-2">
-                                        <Border Name="SubmenuBorder" SnapsToDevicePixels="True" Background="{DynamicResource Element.Background}" BorderBrush="{DynamicResource Element.Border}" CornerRadius="4"
+                                        <Border Name="SubmenuBorder" SnapsToDevicePixels="True" Background="{DynamicResource Element.Background}" BorderBrush="{DynamicResource Element.Border}" CornerRadius="8"
                                                 BorderThickness="1" Effect="{DynamicResource Shadow.Border.Small}" Margin="1">
                                             <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
                                         </Border>
@@ -988,7 +988,7 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type n:ExtendedMenuItem}">
                             <Border x:Name="Bd" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" 
-                                    Background="{TemplateBinding Background}" SnapsToDevicePixels="True" Uid="Border_39" CornerRadius="4">
+                                    Background="{TemplateBinding Background}" SnapsToDevicePixels="True" Uid="Border_39" CornerRadius="8">
                                 <Grid x:Name="Grid" Uid="Grid_49" IsSharedSizeScope="False">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition SharedSizeGroup="MenuItemIconColumnGroup" MinWidth="24" Width="Auto"/>
@@ -1038,7 +1038,7 @@
                     <Setter.Value>
                         <ControlTemplate TargetType="{x:Type n:ExtendedMenuItem}">
                             <Border x:Name="Bd" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" 
-                                    Background="{TemplateBinding Background}" SnapsToDevicePixels="True" Uid="Border_42" CornerRadius="4">
+                                    Background="{TemplateBinding Background}" SnapsToDevicePixels="True" Uid="Border_42" CornerRadius="8">
                                 <Grid x:Name="Grid" Uid="Grid_50">
                                     <Grid.ColumnDefinitions>
                                         <ColumnDefinition SharedSizeGroup="MenuItemIconColumnGroup" MinWidth="24" Width="Auto"/>
@@ -1068,7 +1068,7 @@
                                     <Path x:Name="Path" Grid.Column="3" Data="M0,0L4,3.5 0,7z" Fill="{TemplateBinding Foreground}" Margin="4,0,6,0" Uid="Path_16" VerticalAlignment="Center"/>
 
                                     <Popup Name="Popup" Grid.Column="3" Placement="Right" IsOpen="{TemplateBinding IsSubmenuOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade" VerticalOffset="-2">
-                                        <Border Name="SubmenuBorder" SnapsToDevicePixels="True" Background="{DynamicResource Element.Background}" BorderBrush="{DynamicResource Element.Border}" CornerRadius="4"
+                                        <Border Name="SubmenuBorder" SnapsToDevicePixels="True" Background="{DynamicResource Element.Background}" BorderBrush="{DynamicResource Element.Border}" CornerRadius="8"
                                                 BorderThickness="1" Effect="{DynamicResource Shadow.Border.Small}" Margin="1">
                                             <StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Cycle"/>
                                         </Border>
@@ -1196,7 +1196,7 @@
                         </Menu>
 
                         <Border Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="3" x:Name="ContentBorder" BorderBrush="{DynamicResource Element.Border.Light}"
-                                BorderThickness="0,1" Background="{DynamicResource Panel.Background.Level2}" CornerRadius="4">
+                                BorderThickness="0,1" Background="{DynamicResource Panel.Background.Level2}" CornerRadius="8">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition/>
@@ -1228,7 +1228,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:AwareTabItem}">
                     <Grid Name="Panel" Background="Transparent">
-                        <Border Name="ContentBorder" BorderBrush="{DynamicResource Element.Border.Light}" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="4,4,0,0">
+                        <Border Name="ContentBorder" BorderBrush="{DynamicResource Element.Border.Light}" Background="{TemplateBinding Background}" BorderThickness="0" CornerRadius="10,10,0,0">
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="Auto"/>
@@ -1277,6 +1277,7 @@
                         <Trigger Property="IsSelected" Value="True">
                             <Setter Property="Foreground" Value="{DynamicResource Element.Foreground.Header}"/>
                             <Setter Property="Background" Value="{DynamicResource Panel.Background.Level2}"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
                             <Setter TargetName="ContentBorder" Property="BorderThickness" Value="1,1,1,0"/>
                             <Setter TargetName="ImageBorder" Property="Opacity" Value="1"/>
                         </Trigger>
@@ -1502,7 +1503,7 @@
 
                         <Border x:Name="checkBoxBorder" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" 
                                 Background="{TemplateBinding Background}" HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" 
-                                Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" CornerRadius="2" Height="16" Width="16">
+                                Margin="1" VerticalAlignment="{TemplateBinding VerticalContentAlignment}" CornerRadius="6" Height="16" Width="16">
                             <Grid x:Name="markGrid">
                                 <Path x:Name="optionMark" Data="m0 3.5q0-0.2 0.1-0.4 0.2-0.1 0.4-0.1 0.2 0 0.4 0.1l2.6 2.7 5.6-5.7q0.2-0.1 0.4-0.1 0.1 0 0.2 0 0.1 0.1 0.2 0.1 0 0.1 0.1 0.2 0 0.1 0 0.2 0 0.2-0.1 0.4l-6 6q-0.2 0.1-0.4 0.1-0.2 0-0.4-0.1l-3-3q-0.1-0.2-0.1-0.4z"
                                       Fill="{DynamicResource Element.Glyph}" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="2" Opacity="0" Stretch="None"/>
@@ -1649,7 +1650,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:ColorBox}">
-                    <Border x:Name="MainBorder" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="4"
+                    <Border x:Name="MainBorder" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="8"
                             Height="{TemplateBinding Height}" Width="{TemplateBinding Width}" MaxHeight="{TemplateBinding MaxHeight}" MaxWidth="{TemplateBinding MaxWidth}">
                         <Border.Background>
                             <DrawingBrush Viewport="0,0,10,10" ViewportUnits="Absolute" TileMode="Tile">
@@ -1673,7 +1674,7 @@
                             </DrawingBrush>
                         </Border.Background>
 
-                        <Border BorderThickness="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" CornerRadius="4"
+                        <Border BorderThickness="0" VerticalAlignment="Stretch" HorizontalAlignment="Stretch" CornerRadius="8"
                                 Background="{Binding RelativeSource={RelativeSource TemplatedParent}, Path=SelectedColor, Converter={StaticResource ColorToBrush}}"/>
                     </Border>
 
@@ -1878,7 +1879,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:SpectrumSlider}">
-                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Height="{TemplateBinding Height}" CornerRadius="4">
+                    <Border Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Height="{TemplateBinding Height}" CornerRadius="8">
                         <Grid MinWidth="{TemplateBinding Slider.MinWidth}" ClipToBounds="False" Effect="{DynamicResource Shadow.Border.Large}">
                             <!--Spectrum-->
                             <Border x:Name="TrackBackground" Width="Auto">
@@ -2031,7 +2032,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:Card}">
-                    <Border x:Name="MainBorder" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="4">
+                    <Border x:Name="MainBorder" Background="{TemplateBinding Background}" BorderThickness="{TemplateBinding BorderThickness}" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="8">
                         <Grid x:Name="MainGrid">
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -2115,7 +2116,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:ExtendedListBoxItem}">
-                    <Border x:Name="Bd" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="4"
+                    <Border x:Name="Bd" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="8"
                             Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" SnapsToDevicePixels="True">
                         <Grid ToolTip="{TemplateBinding Tag}">
                             <Grid.ColumnDefinitions>
@@ -2210,7 +2211,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:NotificationBox}">
                     <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="{TemplateBinding BorderThickness}" Margin="{TemplateBinding Margin}" 
-                            Background="{TemplateBinding Background}" Effect="{DynamicResource Shadow.Border.Dark}" CornerRadius="4">
+                            Background="{TemplateBinding Background}" Effect="{DynamicResource Shadow.Border.Dark}" CornerRadius="8">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition/>
@@ -2325,7 +2326,7 @@
                             </Rectangle>
                         </Grid>
 
-                        <Border x:Name="PercentageBorder" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" Background="{DynamicResource Brush.ProgressBar.Detail}" CornerRadius="5">
+                        <Border x:Name="PercentageBorder" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed" Background="{DynamicResource Brush.ProgressBar.Detail}" CornerRadius="8">
                             <TextBlock x:Name="PercentageTextBlock" Foreground="{DynamicResource Element.Foreground}" Margin="3,0" Padding="0" VerticalAlignment="Center">
                                 <TextBlock.Text>
                                     <MultiBinding Converter="{StaticResource ScaleConverter}" StringFormat="{}{0:P2}">
@@ -3064,7 +3065,7 @@
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:TimeBox}">
                     <Border x:Name="border" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" Background="{TemplateBinding Background}" 
-                            VerticalAlignment="{TemplateBinding VerticalAlignment}" HorizontalAlignment="{TemplateBinding HorizontalAlignment}" SnapsToDevicePixels="True" CornerRadius="4"
+                            VerticalAlignment="{TemplateBinding VerticalAlignment}" HorizontalAlignment="{TemplateBinding HorizontalAlignment}" SnapsToDevicePixels="True" CornerRadius="8"
                             Height="{TemplateBinding Height}" Width="{TemplateBinding Width}" MinWidth="{TemplateBinding MinWidth}" MinHeight="{TemplateBinding MinHeight}">
                         <Grid x:Name="InnerGrid">
                             <ScrollViewer x:Name="PART_ContentHost" Focusable="False" HorizontalScrollBarVisibility="Hidden" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -3185,7 +3186,7 @@
 
     <!--Window-->
     <Style TargetType="{x:Type n:ExWindow}">
-        <Setter Property="Background" Value="{DynamicResource Panel.Background}"/>
+        <Setter Property="Background" Value="{DynamicResource Panel.Background.Level3}"/>
         <Setter Property="Foreground" Value="{DynamicResource Element.Foreground}"/>
 
         <Setter Property="Template">
@@ -3206,7 +3207,7 @@
 
                             <Image Grid.Column="0" x:Name="IconImage" Width="18" Height="18" Source="{TemplateBinding Icon}" Margin="10,4,5,4"/>
 
-                            <TextBlock Grid.Column="1" x:Name="TitleTextBlock" Margin="5,0,0,0" FontSize="12" Foreground="{DynamicResource Element.Foreground}"
+                            <TextBlock Grid.Column="1" x:Name="TitleTextBlock" Margin="5,0,0,0" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Element.Foreground}"
                                        VerticalAlignment="Center" Text="{TemplateBinding Title}"/>
 
                             <Grid Grid.Column="2" x:Name="CaptionButtonsGrid" Visibility="Collapsed">
@@ -3238,7 +3239,7 @@
                         </Grid>
 
                         <Border Grid.Row="1" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
-                                BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" CornerRadius="4">
+                                BorderThickness="{TemplateBinding BorderThickness}" Padding="{TemplateBinding Padding}" CornerRadius="8">
                             <AdornerDecorator>
                                 <ContentPresenter/>
                             </AdornerDecorator>
@@ -3315,7 +3316,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="{x:Type n:ExListViewItem}">
-                    <Border BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="1" Padding="{TemplateBinding Padding}" CornerRadius="4">
+                    <Border BorderBrush="{TemplateBinding BorderBrush}" Background="{TemplateBinding Background}" BorderThickness="1" Padding="{TemplateBinding Padding}" CornerRadius="8">
                         <Grid MinHeight="{TemplateBinding MinHeight}" SnapsToDevicePixels="True" VerticalAlignment="{TemplateBinding VerticalContentAlignment}">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="Auto"/>

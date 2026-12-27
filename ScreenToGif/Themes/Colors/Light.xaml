@@ -5,71 +5,71 @@
     <s:Double x:Key="Element.Opacity">1</s:Double>
 
     <!--Shadows-->
-    <DropShadowEffect x:Key="Shadow.Background.Tiny" ShadowDepth="0" Color="WhiteSmoke" Opacity=".6" BlurRadius="1" RenderingBias="Quality"/>
-    <DropShadowEffect x:Key="Shadow.Background.Small" ShadowDepth="0" Color="WhiteSmoke" Opacity=".6" BlurRadius="2" RenderingBias="Quality"/>
-    <DropShadowEffect x:Key="Shadow.Background" ShadowDepth="0" Color="WhiteSmoke" Opacity=".6" BlurRadius="3" RenderingBias="Quality"/>
-    <DropShadowEffect x:Key="Shadow.Background.Large" ShadowDepth="0" Color="WhiteSmoke" Opacity=".6" BlurRadius="5" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Background.Tiny" ShadowDepth="0" Color="#FFE4E4F5" Opacity=".7" BlurRadius="1" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Background.Small" ShadowDepth="0" Color="#FFE4E4F5" Opacity=".7" BlurRadius="2" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Background" ShadowDepth="0" Color="#FFE4E4F5" Opacity=".7" BlurRadius="3" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Background.Large" ShadowDepth="0" Color="#FFE4E4F5" Opacity=".7" BlurRadius="5" RenderingBias="Quality"/>
 
-    <DropShadowEffect x:Key="Shadow.Border.Tiny" ShadowDepth="0" Color="#FFABABAB" Opacity=".35" BlurRadius="2" RenderingBias="Quality"/>
-    <DropShadowEffect x:Key="Shadow.Border.Small" ShadowDepth="0" Color="#FFABABAB" Opacity=".4" BlurRadius="3" RenderingBias="Quality"/>
-    <DropShadowEffect x:Key="Shadow.Border" ShadowDepth="0" Color="#FFABABAB" Opacity=".5" BlurRadius="3" RenderingBias="Quality"/>
-    <DropShadowEffect x:Key="Shadow.Border.Large" ShadowDepth="0" Color="#FFABABAB" Opacity=".4" BlurRadius="5" RenderingBias="Quality"/>
-    <DropShadowEffect x:Key="Shadow.Border.Dark" ShadowDepth="0" Color="#FFABABAB" Opacity=".5" BlurRadius="3" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Border.Tiny" ShadowDepth="0" Color="#FFB9BCE0" Opacity=".35" BlurRadius="2" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Border.Small" ShadowDepth="0" Color="#FFB9BCE0" Opacity=".4" BlurRadius="3" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Border" ShadowDepth="0" Color="#FFB9BCE0" Opacity=".5" BlurRadius="3" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Border.Large" ShadowDepth="0" Color="#FFB9BCE0" Opacity=".4" BlurRadius="5" RenderingBias="Quality"/>
+    <DropShadowEffect x:Key="Shadow.Border.Dark" ShadowDepth="0" Color="#FFB9BCE0" Opacity=".5" BlurRadius="3" RenderingBias="Quality"/>
 
     <!--Gradients-->
-    <Color x:Key="Gradient.Border.Light">#4FE0E3E6</Color>
+    <Color x:Key="Gradient.Border.Light">#4FDCDCF2</Color>
 
     <!--Colors-->
     <SolidColorBrush x:Key="Panel.Background" Color="#FFFFFFFF"/>
-    <SolidColorBrush x:Key="Panel.Background.Level2" Color="#FFFAFAFA"/>
-    <SolidColorBrush x:Key="Panel.Background.Level3" Color="WhiteSmoke"/>
-    <SolidColorBrush x:Key="Panel.Background.Level4" Color="#FFF9F9FF"/>
+    <SolidColorBrush x:Key="Panel.Background.Level2" Color="#FFF7F7FE"/>
+    <SolidColorBrush x:Key="Panel.Background.Level3" Color="#FFF0F0FB"/>
+    <SolidColorBrush x:Key="Panel.Background.Level4" Color="#FFEDEBFF"/>
 
     <SolidColorBrush x:Key="Element.Background" Color="#FFFFFFFF"/>
-    <SolidColorBrush x:Key="Element.Background.Hover" Color="#FFD5E1F2"/>
-    <SolidColorBrush x:Key="Element.Background.Focused" Color="#FFF1F1F1"/>
-    <SolidColorBrush x:Key="Element.Background.Pressed" Color="#FFA3BDE3"/>
-    <SolidColorBrush x:Key="Element.Background.Checked" Color="#FFC2D5F2"/>
-    <SolidColorBrush x:Key="Element.Background.Back" Color="#FFEFEFEF"/>
-    <SolidColorBrush x:Key="Element.Background.ReadOnly" Color="#FFECECEC"/>
+    <SolidColorBrush x:Key="Element.Background.Hover" Color="#FFEEEDFF"/>
+    <SolidColorBrush x:Key="Element.Background.Focused" Color="#FFF5F4FF"/>
+    <SolidColorBrush x:Key="Element.Background.Pressed" Color="#FFDEDBFF"/>
+    <SolidColorBrush x:Key="Element.Background.Checked" Color="#FFE4E0FF"/>
+    <SolidColorBrush x:Key="Element.Background.Back" Color="#FFF6F6FD"/>
+    <SolidColorBrush x:Key="Element.Background.ReadOnly" Color="#FFF2F2FB"/>
 
-    <SolidColorBrush x:Key="Element.Foreground" Color="#FF000000"/>
-    <SolidColorBrush x:Key="Element.Foreground.Medium" Color="#FF444444"/>
-    <SolidColorBrush x:Key="Element.Foreground.Gray112" Color="#FF707070"/>
-    <SolidColorBrush x:Key="Element.Foreground.Gray150" Color="#FF969696"/>
-    <SolidColorBrush x:Key="Element.Foreground.Watermark" Color="#FFA9A9A9"/>
-    <SolidColorBrush x:Key="Element.Foreground.Gray192" Color="#FFC0C0C0"/>
-    <SolidColorBrush x:Key="Element.Foreground.Gray208" Color="#FFD0D0D0"/>
-    <SolidColorBrush x:Key="Element.Foreground.Header" Color="#FF003399"/>
-    <SolidColorBrush x:Key="Element.Foreground.Detail" Color="#FF289746"/>
-    <SolidColorBrush x:Key="Element.Foreground.Hint" Color="DarkGreen"/>
+    <SolidColorBrush x:Key="Element.Foreground" Color="#FF1B1C33"/>
+    <SolidColorBrush x:Key="Element.Foreground.Medium" Color="#FF4A4C6B"/>
+    <SolidColorBrush x:Key="Element.Foreground.Gray112" Color="#FF6E7194"/>
+    <SolidColorBrush x:Key="Element.Foreground.Gray150" Color="#FF8E91B0"/>
+    <SolidColorBrush x:Key="Element.Foreground.Watermark" Color="#FFA8AAC6"/>
+    <SolidColorBrush x:Key="Element.Foreground.Gray192" Color="#FFC0C2DB"/>
+    <SolidColorBrush x:Key="Element.Foreground.Gray208" Color="#FFD0D2E6"/>
+    <SolidColorBrush x:Key="Element.Foreground.Header" Color="#FF5B4FE8"/>
+    <SolidColorBrush x:Key="Element.Foreground.Detail" Color="#FF2E9B6B"/>
+    <SolidColorBrush x:Key="Element.Foreground.Hint" Color="#FF2F8F5F"/>
 
-    <SolidColorBrush x:Key="Element.Border" Color="#FFABABAB"/>
-    <SolidColorBrush x:Key="Element.Border.Medium" Color="#FFA3BDE3"/>
-    <SolidColorBrush x:Key="Element.Border.Light" Color="#FFE0E3E6"/>
-    <SolidColorBrush x:Key="Element.Border.Hover" Color="#FF7EB4EA"/>
-    <SolidColorBrush x:Key="Element.Border.Pressed" Color="#FF569DE5"/>
-    <SolidColorBrush x:Key="Element.Border.Required" Color="DarkBlue"/>
+    <SolidColorBrush x:Key="Element.Border" Color="#FFE0E2F2"/>
+    <SolidColorBrush x:Key="Element.Border.Medium" Color="#FFC7C9E6"/>
+    <SolidColorBrush x:Key="Element.Border.Light" Color="#FFECEDFA"/>
+    <SolidColorBrush x:Key="Element.Border.Hover" Color="#FFA5B4FC"/>
+    <SolidColorBrush x:Key="Element.Border.Pressed" Color="#FF635BFF"/>
+    <SolidColorBrush x:Key="Element.Border.Required" Color="#FF635BFF"/>
 
-    <SolidColorBrush x:Key="Element.Glyph" Color="#FF777777"/>
-    <SolidColorBrush x:Key="Element.Glyph.Strong" Color="#FF231F20"/>
-    <SolidColorBrush x:Key="Element.Glyph.Hover" Color="#FF444444"/>
-    <SolidColorBrush x:Key="Element.Glyph.Pressed" Color="#FF343434"/>
+    <SolidColorBrush x:Key="Element.Glyph" Color="#FF8487A8"/>
+    <SolidColorBrush x:Key="Element.Glyph.Strong" Color="#FF3A3C5C"/>
+    <SolidColorBrush x:Key="Element.Glyph.Hover" Color="#FF5B4FE8"/>
+    <SolidColorBrush x:Key="Element.Glyph.Pressed" Color="#FF635BFF"/>
 
-    <SolidColorBrush x:Key="Element.Selection" Color="#FF0078D7"/>
-    <SolidColorBrush x:Key="Element.Selection.Inactive" Color="#FFF0F0F0"/>
+    <SolidColorBrush x:Key="Element.Selection" Color="#FF635BFF"/>
+    <SolidColorBrush x:Key="Element.Selection.Inactive" Color="#FFE9E6FF"/>
 
     <!--Buttons-->
     <SolidColorBrush x:Key="Brush.Button.Background" Color="#FFFFFFFF"/>
-    <SolidColorBrush x:Key="Brush.Button.Background.Hover" Color="#AAD5E1F2"/>
-    <SolidColorBrush x:Key="Brush.Button.Background.Checked" Color="#806F96CF"/>
-    <SolidColorBrush x:Key="Brush.Button.Background.Pressed" Color="#F0A3BDE3"/>
-    <SolidColorBrush x:Key="Brush.Button.Background.Focused" Color="#80CDE6F7"/>
+    <SolidColorBrush x:Key="Brush.Button.Background.Hover" Color="#FFEDEBFF"/>
+    <SolidColorBrush x:Key="Brush.Button.Background.Checked" Color="#FFDCD7FF"/>
+    <SolidColorBrush x:Key="Brush.Button.Background.Pressed" Color="#FFD5D0FF"/>
+    <SolidColorBrush x:Key="Brush.Button.Background.Focused" Color="#FFE6E2FF"/>
 
-    <SolidColorBrush x:Key="Brush.Button.Border" Color="#FFABABAB"/>
-    <SolidColorBrush x:Key="Brush.Button.Border.Hover" Color="#FFA3BDE3"/>
-    <SolidColorBrush x:Key="Brush.Button.Border.Pressed" Color="#FF2A8DD4"/>
-    <SolidColorBrush x:Key="Brush.Button.Border.Focused" Color="#FF2A9BD4"/>
+    <SolidColorBrush x:Key="Brush.Button.Border" Color="#FFDDDFEF"/>
+    <SolidColorBrush x:Key="Brush.Button.Border.Hover" Color="#FFC6C2FF"/>
+    <SolidColorBrush x:Key="Brush.Button.Border.Pressed" Color="#FF635BFF"/>
+    <SolidColorBrush x:Key="Brush.Button.Border.Focused" Color="#FF8B85FF"/>
 
     <!--Button • Paypal-->
     <SolidColorBrush x:Key="Brush.Button.Paypal.Background" Color="#F0FFF8EB"/>
@@ -84,70 +84,70 @@
 
     <!--ScrollBar-->
     <SolidColorBrush x:Key="Brush.ScrollBar.Background" Color="#FFFFFFFF"/>
-    <SolidColorBrush x:Key="Brush.ScrollBar.Background.Back" Color="#FFEFEFEF"/>
-    <SolidColorBrush x:Key="Brush.ScrollBar.Background.Hover" Color="#FFF0F0F0"/>
-    <SolidColorBrush x:Key="Brush.ScrollBar.Background.Pressed" Color="#FFD0D0D0"/>
-    <SolidColorBrush x:Key="Brush.ScrollBar.Border" Color="#FFABABAB"/>
-    <SolidColorBrush x:Key="Brush.ScrollBar.Border.Hover" Color="#FFABABAB"/>
-    <SolidColorBrush x:Key="Brush.ScrollBar.Border.Pressed" Color="#FF777777"/>
+    <SolidColorBrush x:Key="Brush.ScrollBar.Background.Back" Color="#FFF3F3FC"/>
+    <SolidColorBrush x:Key="Brush.ScrollBar.Background.Hover" Color="#FFEAE9FF"/>
+    <SolidColorBrush x:Key="Brush.ScrollBar.Background.Pressed" Color="#FFD9D5FF"/>
+    <SolidColorBrush x:Key="Brush.ScrollBar.Border" Color="#FFE0E2F2"/>
+    <SolidColorBrush x:Key="Brush.ScrollBar.Border.Hover" Color="#FFC6C2FF"/>
+    <SolidColorBrush x:Key="Brush.ScrollBar.Border.Pressed" Color="#FF8B85FF"/>
 
     <!--DataGrid-->
-    <SolidColorBrush x:Key="Brush.DataGrid.RowHeader.Background" Color="LightBlue"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.RowHeader.Background.Hovered" Color="#FF73BCD4"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.RowHeader.Background" Color="#FFECE9FF"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.RowHeader.Background.Hovered" Color="#FFDCD7FF"/>
 
-    <SolidColorBrush x:Key="Brush.DataGrid.Foreground.Selected" Color="White"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.Background.Selected" Color="SlateBlue"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.Background.Alternation1" Color="White"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.Background.Alternation2" Color="PowderBlue"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Foreground.Selected" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Background.Selected" Color="#FF4F46E5"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Background.Alternation1" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Background.Alternation2" Color="#FFF7F7FE"/>
 
-    <SolidColorBrush x:Key="Brush.DataGrid.Border" Color="#F0007CAA"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Border" Color="#FFE0E2F2"/>
 
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Border" Color="#FF336584"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Border" Color="#FFE0E2F2"/>
 
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Foreground" Color="White"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Foreground.Hover" Color="Black"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Foreground.Pressed" Color="Black"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Foreground" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Foreground.Hover" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Foreground.Pressed" Color="#FFFFFFFF"/>
 
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Background" Color="#FF397093"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Background.Hover" Color="#FF70A6C8"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Background.Pressed" Color="#FF89B6D1"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Background" Color="#FF4F46E5"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Background.Hover" Color="#FF5F57F0"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Background.Pressed" Color="#FF3F37C9"/>
 
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Glyph" Color="WhiteSmoke"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Glyph.Hover" Color="Black"/>
-    <SolidColorBrush x:Key="Brush.DataGrid.Header.Glyph.Pressed" Color="Black"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Glyph" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Glyph.Hover" Color="#FFFFFFFF"/>
+    <SolidColorBrush x:Key="Brush.DataGrid.Header.Glyph.Pressed" Color="#FFFFFFFF"/>
 
     <!--MenuItem-->
-    <SolidColorBrush x:Key="Brush.MenuItem.Background.Hover" Color="#AAD5E1F2"/>
-    <SolidColorBrush x:Key="Brush.MenuItem.Border.Hover" Color="#FF7EB4EA"/>
-    <SolidColorBrush x:Key="Brush.MenuItem.Background.Pressed" Color="#F0A3BDE3"/>
+    <SolidColorBrush x:Key="Brush.MenuItem.Background.Hover" Color="#FFEDEBFF"/>
+    <SolidColorBrush x:Key="Brush.MenuItem.Border.Hover" Color="#FFC6C2FF"/>
+    <SolidColorBrush x:Key="Brush.MenuItem.Background.Pressed" Color="#FFDCD7FF"/>
 
     <!--StatusBand-->
-    <SolidColorBrush x:Key="Brush.StatusBand.Info" Color="#FFD4D4F8"/>
-    <SolidColorBrush x:Key="Brush.StatusBand.Warning" Color="#FFFCF7B6"/>
-    <SolidColorBrush x:Key="Brush.StatusBand.Error" Color="#FFF8D4D4"/>
+    <SolidColorBrush x:Key="Brush.StatusBand.Info" Color="#FFE9E6FF"/>
+    <SolidColorBrush x:Key="Brush.StatusBand.Warning" Color="#FFFFF3C4"/>
+    <SolidColorBrush x:Key="Brush.StatusBand.Error" Color="#FFFFDCDC"/>
 
     <!--Hyperlink-->
-    <SolidColorBrush x:Key="Brush.Hyperlink" Color="Blue"/>
-    <SolidColorBrush x:Key="Brush.Hyperlink.Hover" Color="DarkRed"/>
-    <SolidColorBrush x:Key="Brush.Hyperlink.Disabled" Color="DarkSlateGray"/>
+    <SolidColorBrush x:Key="Brush.Hyperlink" Color="#FF4F46E5"/>
+    <SolidColorBrush x:Key="Brush.Hyperlink.Hover" Color="#FF3F37C9"/>
+    <SolidColorBrush x:Key="Brush.Hyperlink.Disabled" Color="#FF6E6F8C"/>
 
     <!--ListBoxItem-->
-    <SolidColorBrush x:Key="Item.MouseOver.Background" Color="#1F26A0DA"/>
-    <SolidColorBrush x:Key="Item.MouseOver.Border" Color="#A826A0DA"/>
-    <SolidColorBrush x:Key="Item.SelectedInactive.Background" Color="#3326A0DA"/>
-    <SolidColorBrush x:Key="Item.SelectedInactive.Border" Color="#4C26A0DA"/>
-    <SolidColorBrush x:Key="Item.SelectedActive.Background" Color="#3D26A0DA"/>
-    <SolidColorBrush x:Key="Item.SelectedActive.Border" Color="#FF26A0DA"/>
+    <SolidColorBrush x:Key="Item.MouseOver.Background" Color="#22635BFF"/>
+    <SolidColorBrush x:Key="Item.MouseOver.Border" Color="#80635BFF"/>
+    <SolidColorBrush x:Key="Item.SelectedInactive.Background" Color="#26635BFF"/>
+    <SolidColorBrush x:Key="Item.SelectedInactive.Border" Color="#55635BFF"/>
+    <SolidColorBrush x:Key="Item.SelectedActive.Background" Color="#30635BFF"/>
+    <SolidColorBrush x:Key="Item.SelectedActive.Border" Color="#FF635BFF"/>
 
     <!--ProgressBar-->
-    <SolidColorBrush x:Key="Brush.ProgressBar.Detail" Color="#60EFEFEF"/>
-    <SolidColorBrush x:Key="Brush.ProgressBar.Primary" Color="#FF06B025"/>
-    <SolidColorBrush x:Key="Brush.ProgressBar.Info" Color="#FF007CDE"/>
-    <SolidColorBrush x:Key="Brush.ProgressBar.Warning" Color="#FFC8CF07"/>
-    <SolidColorBrush x:Key="Brush.ProgressBar.Danger" Color="#FFCF0500"/>
+    <SolidColorBrush x:Key="Brush.ProgressBar.Detail" Color="#60FFFFFF"/>
+    <SolidColorBrush x:Key="Brush.ProgressBar.Primary" Color="#FF16A36A"/>
+    <SolidColorBrush x:Key="Brush.ProgressBar.Info" Color="#FF635BFF"/>
+    <SolidColorBrush x:Key="Brush.ProgressBar.Warning" Color="#FFE0A800"/>
+    <SolidColorBrush x:Key="Brush.ProgressBar.Danger" Color="#FFE5484D"/>
 
     <!--ClipHelper-inspired timeline-->
-    <SolidColorBrush x:Key="Clip.Backdrop" Color="#FFF4F4FC"/>
+    <SolidColorBrush x:Key="Clip.Backdrop" Color="#FFF0F0FB"/>
     <SolidColorBrush x:Key="Clip.Card" Color="#FFFFFFFF"/>
     <SolidColorBrush x:Key="Clip.Card.Border" Color="#FFE3E5F4"/>
     <SolidColorBrush x:Key="Clip.Card.Hover.Border" Color="#FFA5B4FC"/>

@@ -227,12 +227,12 @@
                 <Viewbox Stretch="UniformToFill" ClipToBounds="True" Focusable="False" Visibility="{Binding RecorderThinMode, Source={x:Static t:UserSettings.All}, Converter={StaticResource InvertedBoolToVisibility}}">
                     <Grid MaxHeight="30" MaxWidth="30" Opacity="{DynamicResource Element.Opacity}">
                         <n:CircularProgressBar StrokeThickness="1" Percentage="100" SegmentColor="Gray" Radius="12"/>
-                        <n:CircularProgressBar StrokeThickness="10" Percentage="100" SegmentColor="#FFF0F1F1" Radius="5" />
+                        <n:CircularProgressBar StrokeThickness="10" Percentage="100" SegmentColor="{DynamicResource Element.Border.Light}" Radius="5" />
 
                         <n:CircularProgressBar StrokeThickness="1" Value="{Binding ElementName=FpsNumericUpDown, Path=Value, Mode=OneWay}" 
-                                               IsInverted="True" Minimum="1" Maximum="60" SegmentColor="#FFE28A73" Radius="12"/>
+                                               IsInverted="True" Minimum="1" Maximum="60" SegmentColor="{DynamicResource Clip.Accent}" Radius="12"/>
                         <n:CircularProgressBar StrokeThickness="10" Value="{Binding ElementName=FpsNumericUpDown, Path=Value, Mode=OneWay}" 
-                                               IsInverted="True" Minimum="1" Maximum="60" SegmentColor="#FFE28A73" Radius="5" />
+                                               IsInverted="True" Minimum="1" Maximum="60" SegmentColor="{DynamicResource Clip.Accent}" Radius="5" />
                     </Grid>
 
                     <Viewbox.ToolTip>

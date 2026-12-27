@@ -1377,9 +1377,9 @@
                         <Viewbox Grid.Row="0" Grid.Column="0">
                             <Grid HorizontalAlignment="Center" VerticalAlignment="Center" Opacity="{DynamicResource Element.Opacity}">
                                 <n:CircularProgressBar StrokeThickness="2" Percentage="100" SegmentColor="Gray" Radius="24"/>
-                                <n:CircularProgressBar StrokeThickness="2" Maximum="10010" Minimum="10" Value="{Binding Delay, UpdateSourceTrigger=PropertyChanged}" SegmentColor="#FFE28A73" Radius="24"/>
-                                <n:CircularProgressBar StrokeThickness="22" Percentage="100" SegmentColor="#FFF0F1F1" Radius="10" />
-                                <n:CircularProgressBar StrokeThickness="22" Maximum="10010" Minimum="10" Value="{Binding Delay, UpdateSourceTrigger=PropertyChanged}" SegmentColor="#FFE28A73" Radius="10" />
+                                <n:CircularProgressBar StrokeThickness="2" Maximum="10010" Minimum="10" Value="{Binding Delay, UpdateSourceTrigger=PropertyChanged}" SegmentColor="{DynamicResource Clip.Accent}" Radius="24"/>
+                                <n:CircularProgressBar StrokeThickness="22" Percentage="100" SegmentColor="{DynamicResource Element.Border.Light}" Radius="10" />
+                                <n:CircularProgressBar StrokeThickness="22" Maximum="10010" Minimum="10" Value="{Binding Delay, UpdateSourceTrigger=PropertyChanged}" SegmentColor="{DynamicResource Clip.Accent}" Radius="10" />
                             </Grid>
                         </Viewbox>
 
@@ -1475,7 +1475,7 @@
                 <Grid x:Name="OverlayGrid" Visibility="Collapsed" Opacity="0">
 
                     <Label x:Name="OverlayLabel" Content="{DynamicResource S.Preview}" VerticalAlignment="Top" HorizontalAlignment="Left" 
-                           FontSize="16" FontWeight="Light" Foreground="#FF347E4B" Effect="{StaticResource Shadow.Border.Small}"/>
+                           FontSize="16" FontWeight="Light" Foreground="{DynamicResource Clip.Accent}" Effect="{StaticResource Shadow.Border.Small}"/>
 
                     <AdornerDecorator Visibility="{Binding ElementName=CropGrid, Path=Visibility}">
                         <Grid x:Name="CropAreaGrid" VerticalAlignment="Center" HorizontalAlignment="Center" 
@@ -4528,11 +4528,11 @@
                     </Grid.ColumnDefinitions>
 
                     <Label Grid.Column="0" Content="{Binding ElementName=FrameListView, Path=Items.Count}" Padding="0" VerticalContentAlignment="Center" 
-                           FontSize="14" Foreground="#FF00A000" Margin="3,0,3,0"/>
+                           FontSize="14" Foreground="{DynamicResource Brush.ProgressBar.Primary}" Margin="3,0,3,0"/>
                     <Label Grid.Column="1" Content="{Binding ElementName=EditorWindow, Path=SelectedFramesCount}" Padding="0" VerticalContentAlignment="Center"
                            FontSize="14" Foreground="{DynamicResource Clip.Accent}" Margin="3,0,3,0"/>
                     <Label Grid.Column="2" Content="{Binding ElementName=FrameListView, Path=SelectedIndex}" Padding="0" VerticalContentAlignment="Center" 
-                           FontSize="14" Foreground="#FF0064C8" Margin="3,0,3,0"/>
+                           FontSize="14" Foreground="{DynamicResource Element.Foreground.Gray112}" Margin="3,0,3,0"/>
                 </Grid>
 
                 <Separator Grid.Column="7" Width="1" Margin="1,2"/>

@@ -98,19 +98,19 @@
                             <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="1,1,0,1" Background="#FFFFFFFF" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFFAFAFA" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFF7F7FE" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFF5F5F5" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFF0F0FB" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFF9F9FF" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFEDEBFF" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
                             <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFFFFFFF" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FFEFEFEF" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FFE0E2F2" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
                             <Label Content="{DynamicResource S.Options.App.Theme.Scheme.Light}" VerticalAlignment="Center" VerticalContentAlignment="Center" Padding="10,0,5,0" 
@@ -118,22 +118,22 @@
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" Tag="Medium">
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="1,1,0,1" Background="#FFEDEDED" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="1,1,0,1" Background="#FFFAFAFF" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFE3E3E3" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFF3F3FD" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFD6D6D6" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFE9EAF8" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFD7D7E4" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFE4E1FF" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFE8E8E8" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFFAFAFF" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FFECECEC" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FFD3D5EB" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
                             <Label Content="{DynamicResource S.Options.App.Theme.Scheme.Medium}" VerticalAlignment="Center" VerticalContentAlignment="Center" Padding="10,0,5,0" 
@@ -141,46 +141,46 @@
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" Tag="Dark">
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="1,1,0,1" Background="#FF202020" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FFE8E8E8" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="1,1,0,1" Background="#FF10111D" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFF1F2FF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF262626" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FFE8E8E8" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF0C0D17" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFF1F2FF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF2A2A2A" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FFE8E8E8" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF070810" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFF1F2FF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF323130" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FFE8E8E8" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF17182A" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFF1F2FF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF323232" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FFE8E8E8" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF171829" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFF1F2FF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FF343434" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FFE8E8E8" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FF2A2C48" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFF1F2FF" HorizontalAlignment="Center"/>
                             </Border>
                             <Label Content="{DynamicResource S.Options.App.Theme.Scheme.Dark}" VerticalAlignment="Center" VerticalContentAlignment="Center" Padding="10,0,5,0" 
                                    Foreground="{DynamicResource Element.Foreground}"/>
                         </StackPanel>
 
                         <StackPanel Orientation="Horizontal" Tag="VeryDark">
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="1,1,0,1" Background="#FF101010" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FF696969" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="1,1,0,1" Background="#FF0B0C15" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFECEDFF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF161616" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FF696969" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF080912" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFECEDFF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF1A1A1A" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FF696969" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF04050A" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFECEDFF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF222120" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FF696969" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF12131F" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFECEDFF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF222222" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FF696969" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF111220" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFECEDFF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FF242424" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FF696969" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FF22243C" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFECEDFF" HorizontalAlignment="Center"/>
                             </Border>
                             <Label Content="{DynamicResource S.Options.App.Theme.Scheme.VeryDark}" VerticalAlignment="Center" VerticalContentAlignment="Center" Padding="10,0,5,0" 
                                    Foreground="{DynamicResource Element.Foreground}"/>
@@ -190,20 +190,20 @@
                             <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="1,1,0,1" Background="#FFFFFFFF" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFFAFAFA" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFF7F7FE" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFF5F5F5" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FFF0F0FB" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
                                 <TextBlock Text="Aa" Foreground="Black" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF222120" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FF696969" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF0C0D17" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFF1F2FF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF222222" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FF696969" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,0,1" Background="#FF171829" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFF1F2FF" HorizontalAlignment="Center"/>
                             </Border>
-                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FF242424" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
-                                <TextBlock Text="Aa" Foreground="#FF696969" HorizontalAlignment="Center"/>
+                            <Border BorderBrush="{DynamicResource Element.Border}" BorderThickness="0,1,1,1" Background="#FF2A2C48" Width="20" Height="20" ToolTip="{DynamicResource S.Options.App.Theme.Scheme.Example}">
+                                <TextBlock Text="Aa" Foreground="#FFF1F2FF" HorizontalAlignment="Center"/>
                             </Border>
                             <Label Content="{DynamicResource S.Options.App.Theme.Scheme.FollowSystem}" VerticalAlignment="Center" VerticalContentAlignment="Center" Padding="10,0,5,0"
                                    Foreground="{DynamicResource Element.Foreground}"/>
